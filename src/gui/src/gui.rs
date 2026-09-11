@@ -1,4 +1,4 @@
-mod gui_lib;
+mod state;
 mod update;
 mod view;
 

@@ -1,4 +1,4 @@
-use crate::gui_lib::{State, Message};
+use crate::state::{State, Message};
 
 use bobs8085::{
     Simulator,

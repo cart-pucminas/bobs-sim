@@ -1,4 +1,4 @@
-use crate::gui_lib::{State, Message};
+use crate::state::{State, Message};
 
 use std::{
     fs, path::Path
@@ -69,7 +69,10 @@ macro_rules! nav_button {
     };
 }
 
-pub fn container_style() -> container::Style {
+const BTN_SIZE: f32 = 18.0;
+
+
+fn container_style() -> container::Style {
     container::Style {
         border: Border {
             color: Color::from_rgb(0.0, 0.0, 0.0),
@@ -82,7 +85,7 @@ pub fn container_style() -> container::Style {
     }
 }
 
-pub fn nav_button_style(border_color: Color) -> button::Style {
+fn nav_button_style(border_color: Color) -> button::Style {
     button::Style {
         border: Border {
             color: border_color,
@@ -158,7 +161,7 @@ fn get_memory_pages(state: &State) -> Vec<Column<'_, Message>> {
     let mut mem_pages: Vec<Column<'_, Message>> = vec![];
     let mut mem_box = column![memory_header()];
 
-    let mut i = 0xC000;
+    let mut i: u16 = 0xC000;
     while i <= 0xD000 {
 
         if (i > 0xC000) && (i % 256 == 0) {
@@ -412,14 +415,14 @@ fn openfile_interface(state: &State) -> Container<'_, Message> {
         row![
             button(
                 fa_icon_solid("arrow-up")
-                .size(18.0)
+                .size(BTN_SIZE)
                 .color(Color::from_rgb(0.0, 0.0, 0.0))
             )
             .on_press(Message::NavigateTo(parent)),
 
             button(
                 fa_icon_solid("house")
-                .size(18.0)
+                .size(BTN_SIZE)
                 .color(Color::from_rgb(0.0, 0.0, 0.0))
             )
             .on_press(Message::NavigateTo(state.simulator_path.clone())),
@@ -455,7 +458,7 @@ fn openfile_interface(state: &State) -> Container<'_, Message> {
                     dir_row = dir_row.push(
                         nav_button!(
                             row![
-                                fa_icon_solid("folder-open").size(18.0),
+                                fa_icon_solid("folder-open").size(BTN_SIZE),
                                 text(format!("{}", dir)).size(18),
                             ].spacing(5),
                             Message::NavigateTo(entry.path()),
@@ -571,12 +574,13 @@ pub fn view (state: &State) -> Element<'_, Message> {
 
     let header: Container<'_, Message>;
     let main: Container<'_, Message>;
+
     match state.interface {
         0x1 => {    // Open file
             header = add_border![row![
                 button(
                     fa_icon_solid("arrow-left-long")
-                    .size(18.0)
+                    .size(BTN_SIZE)
                     .color(Color::from_rgb(0.0, 0.0, 0.0))
                 ).on_press(Message::SetInterface(0x0)),
             ].spacing(5), 10].width(Fill);
@@ -586,7 +590,7 @@ pub fn view (state: &State) -> Element<'_, Message> {
             header = add_border![row![
                 button(
                     fa_icon_solid("arrow-left-long")
-                    .size(18.0)
+                    .size(BTN_SIZE)
                     .color(Color::from_rgb(0.0, 0.0, 0.0))
                 ).on_press(Message::SetInterface(0x0)),
 

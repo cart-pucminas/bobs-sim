@@ -1,21 +1,21 @@
-[package]
+[workspace]
+members = [
+    "src/bobs8085",
+    "src/gui"
+]
+resolver = "3"
+
+[workspace.package]
 name = "bobs8085"
 version = "0.1.0"
 edition = "2024"
+authors = [
+    "Antônio Drumond Cota de Souza", 
+    "Davi Ferreira Puddo", 
+    "Mateus Henrique Medeiros Diniz"
+]
+homepage = "https://github.com/cart-pucminas/bobs8085"
 
-[dependencies]
-directories = "6.0.0"
-iced = { version = "0.13.1", features = [ "debug" ] }
-iced_font_awesome = "0.3.0"
-tokio = "1.47.1"
-
-# CLI Binary
-[[bin]]
-name = "bobs8085"
-path = "src/main.rs"
-
-
-# CLI Binary
-[[bin]]
-name = "bobs8085-gui"
-path = "src/gui.rs"
+[workspace.dependencies]
+bobs8085 = { path = "src/bobs8085" }
+gui = { path = "gui" }

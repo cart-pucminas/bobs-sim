@@ -14,7 +14,6 @@ use iced::widget::text_editor;
 
 use directories::ProjectDirs;
 
-
 #[derive(Debug, Clone)]
 pub enum Message {
     SetInterface(u8), // 0 -> Simulator 
@@ -190,3 +189,4 @@ impl State {
         }
     }
 }
+

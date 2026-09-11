@@ -1,0 +1,12 @@
+[package]
+name = "bobs8085"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+homepage.workspace = true
+
+[dependencies]
+
+[[bin]]
+name = "bobs8085"
+path = "src/main.rs"

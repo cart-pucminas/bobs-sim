@@ -1,0 +1,17 @@
+[package]
+name = "gui"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+homepage.workspace = true
+
+[dependencies]
+directories = "6.0.0"
+iced = { version = "0.13.1", features = [ "debug" ] }
+iced_font_awesome = "0.3.0"
+tokio = "1.47.1"
+bobs8085 = { workspace = true }
+
+[[bin]]
+name = "bobs8085-gui"
+path = "src/gui.rs"
